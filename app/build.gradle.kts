@@ -19,8 +19,8 @@ android {
         applicationId = "com.simoesctt.phaseflow"
         minSdk = 24
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.0.3"
+        versionCode = 3
+        versionName = "1.0.4"
     }
 
     signingConfigs {
@@ -36,7 +36,7 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            if (keystorePropsFile.exists()) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false }
     }
 
