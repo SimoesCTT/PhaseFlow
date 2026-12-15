@@ -1,22 +1,20 @@
-A live Kuramoto-r biofeedback system for Android, using Bluetooth EEG.
+PhaseFlow -- Phase: Is it in sync?
 
-Connects to Muse (Classic and Athena firmware) and OpenBCI Ganglion headsets
-over Bluetooth Low Energy, streams 4-channel EEG, and computes the Kuramoto
-order parameter r over a sliding window. r is delivered to the user as
-real-time audio and visual feedback.
+Live EEG phase biofeedback. Connect a Muse or OpenBCI Ganglion headset over
+Bluetooth Low Energy and PhaseFlow computes the Kuramoto order parameter r
+from the live stream (alpha band, 8-12 Hz), feeding it back as a bar, a
+number and a sine tone whose pitch follows r.
 
 Features:
-* Bluetooth Low Energy connection to Muse and OpenBCI Ganglion
-* 4-channel EEG at 256 Hz (Muse) or 200 Hz (Ganglion)
-* 4th-order Butterworth bandpass (alpha band by default)
-* Hilbert transform, instantaneous phase
-* Live Kuramoto order parameter r
-* Audio feedback - sine tone, pitch mapped to r
-* Visual feedback - bar and numeric display
-* Automatic baseline capture
-* No INTERNET permission
+* BLE connection to Muse and OpenBCI Ganglion (4 channels, 256/200 Hz)
+* Butterworth bandpass + Hilbert instantaneous phase
+* Live Kuramoto r with audio and visual feedback
+* Baseline averaged over the first readings after streaming starts
+* No INTERNET permission, no account, no ads; EEG never leaves the phone
 
-Research and educational tool. Not a medical device. Does not diagnose,
-treat, cure, or prevent any condition.
+Requires a supported headset (no demo mode). Bluetooth permissions are
+required for scanning/connecting. Research and wellness exploration only:
+not a medical device; does not diagnose, treat, cure or prevent any
+condition.
 
 License: GPL-3.0-or-later

@@ -1,1 +1,1 @@
-Live Kuramoto-r biofeedback from Bluetooth EEG (Muse, OpenBCGanglion).
+Live Kuramoto-r EEG biofeedback for Muse & OpenBCI. Research/wellness.

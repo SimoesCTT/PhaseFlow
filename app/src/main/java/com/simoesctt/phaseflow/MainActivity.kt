@@ -49,6 +49,7 @@ class MainActivity : AppCompatActivity() {
     private val recentSamples = Array(4) { ArrayDeque<Double>() }
     private var sampleRate = 256.0
     private var baseline = -1.0
+    private val baselineSamples = mutableListOf<Double>()
     private var currentR = 0.0
     private var channelsInUse = 4
 
@@ -134,6 +135,12 @@ class MainActivity : AppCompatActivity() {
 
         val kindEnum = if (kind == "Muse") BleEegConnection.Kind.Muse
                        else BleEegConnection.Kind.Ganglion
+        // Muse streams at 256 Hz, Ganglion at 200 Hz; the coherence
+        // engine's bandpass depends on getting this right.
+        sampleRate = if (kindEnum == BleEegConnection.Kind.Muse) 256.0 else 200.0
+        baseline = -1.0
+        baselineSamples.clear()
+        synchronized(recentSamples) { recentSamples.forEach { it.clear() } }
 
         txtStatus.text = "Connecting to $address…"
 
@@ -200,9 +207,18 @@ class MainActivity : AppCompatActivity() {
                         txtR.text = "%.3f".format(meanR)
                         rBar.value = meanR
                         if (baseline < 0) {
-                            baseline = meanR
-                            txtBaseline.text = "baseline r = ${"%.3f".format(baseline)}"
-                            rBar.target = baseline
+                            // Baseline is the average of the first few
+                            // readings, not a single noisy sample.
+                            baselineSamples.add(meanR)
+                            if (baselineSamples.size >= 5) {
+                                baseline = baselineSamples.average()
+                                txtBaseline.text =
+                                    "baseline r = ${"%.3f".format(baseline)} (avg of ${baselineSamples.size})"
+                                rBar.target = baseline
+                            } else {
+                                txtBaseline.text =
+                                    "capturing baseline\u2026 ${baselineSamples.size}/5"
+                            }
                         }
                     }
                 }

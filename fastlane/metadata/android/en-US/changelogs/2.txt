@@ -1,0 +1,5 @@
+Version 1.0.3
+* Added the missing GPL-3.0 LICENSE file
+* Fixed Ganglion sample rate (200 Hz, was treated as 256 Hz)
+* Baseline is now averaged over the first readings
+* Clearer research/wellness wording
