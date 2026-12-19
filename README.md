@@ -1,5 +1,11 @@
 # PhaseFlow — Phase: Is it in sync?
 
+
+<!-- payhip-funnel -->
+> **▶ Get PhaseFlow ready to use:** [Buy on Payhip — instant download](https://payhip.com/b/kj5aN?utm_source=github&utm_medium=readme&utm_campaign=PhaseFlow) · Support: amexsimoes@gmail.com
+> Prefer building from source? This repo has you covered — see the install/build docs below.
+<!-- /payhip-funnel -->
+
 **Live EEG phase biofeedback.** PhaseFlow connects to a Muse or OpenBCI
 Ganglion headset over Bluetooth Low Energy, computes the Kuramoto order
 parameter r from the live EEG stream (alpha band, 8–12 Hz), and feeds it
